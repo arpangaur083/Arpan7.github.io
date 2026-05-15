@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio — AI Developer & Creator of J.A.R.V.I.S">
+<title>PORTFOLIO — AI Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Custom cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- Canvas BG -->
+<canvas id="bgCanvas"></canvas>
+<div class="noise-overlay"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-name">YOUR_NAME</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home"   class="nav-link" data-section="home">HOME</a>
+      <a href="#about"  class="nav-link" data-section="about">ABOUT</a>
+      <a href="#projects" class="nav-link" data-section="projects">PROJECTS</a>
+      <a href="#jarvis" class="nav-link" data-section="jarvis">J.A.R.V.I.S</a>
+      <a href="#contact" class="nav-link" data-section="contact">CONTACT</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-status">
+        <span class="status-ping"></span>
+        <span class="status-text">AVAILABLE FOR HIRE</span>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home"    class="mob-link" onclick="closeMob()">HOME</a>
+  <a href="#about"   class="mob-link" onclick="closeMob()">ABOUT</a>
+  <a href="#projects" class="mob-link" onclick="closeMob()">PROJECTS</a>
+  <a href="#jarvis"  class="mob-link" onclick="closeMob()">J.A.R.V.I.S</a>
+  <a href="#contact" class="mob-link" onclick="closeMob()">CONTACT</a>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="home" class="section hero-section">
+  <div class="hero-content">
+    <div class="hero-tag reveal-up" style="--d:.1s">
+      <span class="tag-dot"></span>AI DEVELOPER &amp; INNOVATOR
+    </div>
+    <h1 class="hero-title reveal-up" style="--d:.25s">
+      <span class="title-line">HI, I'M</span>
+      <span class="title-name">
+        <!-- ✏️ CHANGE YOUR NAME HERE -->
+        YOUR_NAME
+      </span>
+    </h1>
+    <p class="hero-sub reveal-up" style="--d:.4s">
+      Building intelligent systems that think, speak &amp; act.<br>
+      Creator of <strong>J.A.R.V.I.S</strong> — an AI assistant inspired by Iron Man.
+    </p>
+
+    <div class="hero-btns reveal-up" style="--d:.55s">
+      <a href="#projects" class="btn btn-primary">VIEW PROJECTS</a>
+      <a href="#contact"  class="btn btn-ghost">HIRE ME</a>
+    </div>
+
+    <div class="hero-stats reveal-up" style="--d:.7s">
+      <div class="stat-item">
+        <span class="stat-n" data-target="3">0</span>
+        <span class="stat-l">PROJECTS</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <span class="stat-n" data-target="1">0</span>
+        <span class="stat-l">AI SYSTEMS</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <span class="stat-n" data-target="100">0</span>
+        <span class="stat-l">% PASSION</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero HUD Ring -->
+  <div class="hero-hud reveal-right" style="--d:.3s">
+    <canvas id="heroRing" width="420" height="420"></canvas>
+    <div class="hud-labels">
+      <div class="hud-label hl-1">AI CORE<br><small>ACTIVE</small></div>
+      <div class="hud-label hl-2">VOICE<br><small>ONLINE</small></div>
+      <div class="hud-label hl-3">RESEARCH<br><small>READY</small></div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about" class="section about-section">
+  <div class="section-container">
+    <div class="section-header reveal-up">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="sec-label">WHO I AM</div>
+        <h2 class="sec-title">ABOUT ME</h2>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-left reveal-left">
+        <div class="about-card">
+          <div class="ac-corner tl"></div><div class="ac-corner tr"></div>
+          <div class="ac-corner bl"></div><div class="ac-corner br"></div>
+          <div class="about-avatar">
+            <!-- ✏️ Replace with your photo: <img src="assets/photo.jpg" alt="Your Name"> -->
+            <div class="avatar-placeholder">
+              <canvas id="avatarRing" width="200" height="200"></canvas>
+              <div class="avatar-initials">YN</div>
+            </div>
+          </div>
+          <div class="about-info">
+            <div class="info-row">
+              <span class="info-label">NAME</span>
+              <!-- ✏️ YOUR NAME -->
+              <span class="info-val">Your Name</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">ROLE</span>
+              <span class="info-val">AI Developer</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">LOCATION</span>
+              <!-- ✏️ YOUR LOCATION -->
+              <span class="info-val">Delhi NCR, India</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">STATUS</span>
+              <span class="info-val" style="color:var(--green)">● Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right reveal-right">
+        <p class="about-text">
+          <!-- ✏️ YOUR BIO HERE -->
+          I'm a passionate developer and AI enthusiast focused on building
+          intelligent systems that bridge the gap between science fiction and reality.
+          My flagship project, <strong>J.A.R.V.I.S</strong>, is a fully-functional
+          AI assistant with voice control, deep research, event management, and an
+          Iron Man-inspired interface.
+        </p>
+        <p class="about-text">
+          I love pushing the boundaries of what's possible with Python, web technologies,
+          and AI. Always learning, always building.
+        </p>
+
+        <div class="skills-grid">
+          <div class="skill-tag">Python</div>
+          <div class="skill-tag">AI / ML</div>
+          <div class="skill-tag">HTML / CSS</div>
+          <div class="skill-tag">JavaScript</div>
+          <div class="skill-tag">Tkinter GUI</div>
+          <div class="skill-tag">Speech AI</div>
+          <div class="skill-tag">SQLite</div>
+          <div class="skill-tag">Canvas API</div>
+          <div class="skill-tag">REST APIs</div>
+          <div class="skill-tag">Git / GitHub</div>
+        </div>
+
+        <div class="social-row">
+          <!-- ✏️ ADD YOUR LINKS BELOW -->
+          <a href="YOUR_GITHUB_URL"    class="social-btn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GITHUB
+          </a>
+          <a href="YOUR_INSTAGRAM_URL" class="social-btn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            INSTAGRAM
+          </a>
+          <a href="YOUR_LINKEDIN_URL"  class="social-btn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LINKEDIN
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects" class="section projects-section">
+  <div class="section-container">
+    <div class="section-header reveal-up">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="sec-label">WHAT I BUILT</div>
+        <h2 class="sec-title">PROJECTS</h2>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 — JARVIS (featured) -->
+      <div class="project-card featured reveal-up" style="--d:.1s">
+        <div class="pc-corner tl"></div><div class="pc-corner tr"></div>
+        <div class="pc-corner bl"></div><div class="pc-corner br"></div>
+        <div class="pc-glow"></div>
+        <div class="pc-header">
+          <div class="pc-icon">🤖</div>
+          <div class="pc-badges">
+            <span class="badge badge-featured">FEATURED</span>
+            <span class="badge badge-ai">AI</span>
+            <span class="badge badge-python">PYTHON</span>
+          </div>
+        </div>
+        <h3 class="pc-title">J.A.R.V.I.S</h3>
+        <p class="pc-desc">
+          Just A Rather Very Intelligent System — A full AI desktop assistant with
+          Iron Man-style voice, speaking animation, deep research engine, event manager,
+          memory banks, social media integration &amp; reply suggester.
+        </p>
+        <div class="pc-tech">
+          <span>Python</span><span>Tkinter</span><span>pyttsx3</span>
+          <span>SQLite</span><span>Canvas</span><span>Speech AI</span>
+        </div>
+        <div class="pc-links">
+          <!-- ✏️ YOUR JARVIS GITHUB REPO LINK -->
+          <a href="YOUR_JARVIS_GITHUB_REPO" class="pc-btn primary" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            VIEW CODE
+          </a>
+          <!-- ✏️ JARVIS LIVE DEMO LINK (your blogger site) -->
+          <a href="YOUR_JARVIS_DEMO_LINK" class="pc-btn ghost" target="_blank">LIVE DEMO</a>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project-card reveal-up" style="--d:.2s">
+        <div class="pc-corner tl"></div><div class="pc-corner tr"></div>
+        <div class="pc-corner bl"></div><div class="pc-corner br"></div>
+        <div class="pc-header">
+          <div class="pc-icon">🌐</div>
+          <div class="pc-badges">
+            <span class="badge badge-web">WEB</span>
+          </div>
+        </div>
+        <!-- ✏️ YOUR PROJECT 2 DETAILS -->
+        <h3 class="pc-title">PROJECT TWO</h3>
+        <p class="pc-desc">Add your second project description here. What does it do? What problem does it solve? Make it sound exciting.</p>
+        <div class="pc-tech">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="pc-links">
+          <!-- ✏️ YOUR PROJECT 2 LINKS -->
+          <a href="YOUR_PROJECT2_GITHUB" class="pc-btn primary" target="_blank">VIEW CODE</a>
+          <a href="YOUR_PROJECT2_DEMO"   class="pc-btn ghost"   target="_blank">LIVE DEMO</a>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="project-card reveal-up" style="--d:.3s">
+        <div class="pc-corner tl"></div><div class="pc-corner tr"></div>
+        <div class="pc-corner bl"></div><div class="pc-corner br"></div>
+        <div class="pc-header">
+          <div class="pc-icon">⚙️</div>
+          <div class="pc-badges">
+            <span class="badge badge-python">PYTHON</span>
+          </div>
+        </div>
+        <!-- ✏️ YOUR PROJECT 3 DETAILS -->
+        <h3 class="pc-title">PROJECT THREE</h3>
+        <p class="pc-desc">Add your third project description here. Highlight the key features and the technologies you used to build it.</p>
+        <div class="pc-tech">
+          <span>Python</span><span>API</span><span>Data</span>
+        </div>
+        <div class="pc-links">
+          <!-- ✏️ YOUR PROJECT 3 LINKS -->
+          <a href="YOUR_PROJECT3_GITHUB" class="pc-btn primary" target="_blank">VIEW CODE</a>
+          <a href="YOUR_PROJECT3_DEMO"   class="pc-btn ghost"   target="_blank">LIVE DEMO</a>
+        </div>
+      </div>
+
+      <!-- ADD MORE PROJECTS: copy a project-card block above and paste here -->
+
+    </div>
+
+    <div class="projects-more reveal-up">
+      <!-- ✏️ YOUR GITHUB PROFILE URL -->
+      <a href="YOUR_GITHUB_URL" class="btn btn-ghost" target="_blank">
+        VIEW ALL ON GITHUB →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ JARVIS SHOWCASE ═══════════ -->
+<section id="jarvis" class="section jarvis-section">
+  <div class="section-container">
+    <div class="section-header reveal-up">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="sec-label">FLAGSHIP PRODUCT</div>
+        <h2 class="sec-title">J.A.R.V.I.S</h2>
+      </div>
+    </div>
+
+    <div class="jarvis-showcase">
+      <!-- Big HUD -->
+      <div class="jarvis-hud reveal-left">
+        <canvas id="jarvisRing" width="360" height="360"></canvas>
+        <div class="jarvis-hud-text">
+          <div class="jht-main">JARVIS</div>
+          <div class="jht-sub">AI SYSTEM v3.0</div>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="jarvis-info reveal-right">
+        <div class="jarvis-tagline">Just A Rather Very Intelligent System</div>
+        <p class="jarvis-desc">
+          My most ambitious project — a fully functional AI desktop assistant built
+          from scratch in Python. Inspired by Tony Stark's JARVIS from Iron Man.
+        </p>
+
+        <div class="jfeatures-list">
+          <div class="jf-item"><span class="jf-icon">🎤</span><div><strong>Voice Commands</strong><p>Real-time speech recognition in English</p></div></div>
+          <div class="jf-item"><span class="jf-icon">🔊</span><div><strong>Iron Man Voice</strong><p>Deep TTS with speaking arc reactor animation</p></div></div>
+          <div class="jf-item"><span class="jf-icon">🔬</span><div><strong>Deep Research</strong><p>Wikipedia + DuckDuckGo instant answers</p></div></div>
+          <div class="jf-item"><span class="jf-icon">📅</span><div><strong>Event Manager</strong><p>Calendar with reminders &amp; recurring events</p></div></div>
+          <div class="jf-item"><span class="jf-icon">🧠</span><div><strong>Memory Banks</strong><p>SQLite persistent memory across sessions</p></div></div>
+          <div class="jf-item"><span class="jf-icon">📱</span><div><strong>Social Media</strong><p>YouTube, Spotify, Instagram, WhatsApp &amp; more</p></div></div>
+        </div>
+
+        <div class="jarvis-btns">
+          <!-- ✏️ YOUR JARVIS REPO + DEMO LINKS -->
+          <a href="YOUR_JARVIS_GITHUB_REPO" class="btn btn-primary" target="_blank">GET SOURCE CODE</a>
+          <a href="YOUR_JARVIS_DEMO_LINK"   class="btn btn-cyan"    target="_blank">LIVE DEMO</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech strip -->
+    <div class="tech-strip reveal-up">
+      <span>PYTHON 3.12</span><span>TKINTER</span><span>PYTTSX3</span>
+      <span>SPEECHRECOGNITION</span><span>PYAUDIO</span><span>SQLITE3</span>
+      <span>WIKIPEDIA API</span><span>DUCKDUCKGO</span><span>OPEN-METEO</span>
+      <span>CANVAS API</span><span>HTML5</span><span>VANILLA JS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact" class="section contact-section">
+  <div class="section-container">
+    <div class="section-header reveal-up">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="sec-label">GET IN TOUCH</div>
+        <h2 class="sec-title">CONTACT</h2>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div class="contact-left reveal-left">
+        <p class="contact-intro">
+          Have a project in mind? Want to collaborate? Or just want to talk AI?
+          I'd love to hear from you.
+        </p>
+
+        <div class="contact-links">
+          <a href="YOUR_GITHUB_URL"    class="contact-link" target="_blank">
+            <div class="cl-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </div>
+            <div class="cl-info">
+              <span class="cl-label">GITHUB</span>
+              <!-- ✏️ YOUR GITHUB USERNAME -->
+              <span class="cl-val">github.com/YOUR_USERNAME</span>
+            </div>
+          </a>
+          <a href="YOUR_INSTAGRAM_URL" class="contact-link" target="_blank">
+            <div class="cl-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            <div class="cl-info">
+              <span class="cl-label">INSTAGRAM</span>
+              <!-- ✏️ YOUR INSTAGRAM USERNAME -->
+              <span class="cl-val">@YOUR_INSTAGRAM</span>
+            </div>
+          </a>
+          <a href="YOUR_LINKEDIN_URL"  class="contact-link" target="_blank">
+            <div class="cl-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <div class="cl-info">
+              <span class="cl-label">LINKEDIN</span>
+              <!-- ✏️ YOUR LINKEDIN -->
+              <span class="cl-val">linkedin.com/in/YOUR_PROFILE</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-right reveal-right">
+        <form class="contact-form" id="contactForm">
+          <div class="cf-corner tl"></div><div class="cf-corner tr"></div>
+          <div class="cf-corner bl"></div><div class="cf-corner br"></div>
+
+          <div class="cf-row">
+            <div class="cf-field">
+              <label class="cf-label">YOUR NAME</label>
+              <input class="cf-input" type="text" name="name" placeholder="Enter your name" required>
+            </div>
+            <div class="cf-field">
+              <label class="cf-label">EMAIL ADDRESS</label>
+              <input class="cf-input" type="email" name="email" placeholder="your@email.com" required>
+            </div>
+          </div>
+
+          <div class="cf-field">
+            <label class="cf-label">SUBJECT</label>
+            <input class="cf-input" type="text" name="subject" placeholder="What is this about?">
+          </div>
+
+          <div class="cf-field">
+            <label class="cf-label">MESSAGE</label>
+            <textarea class="cf-input cf-textarea" name="message" placeholder="Your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="cf-submit" id="cfSubmit">
+            <span class="cf-submit-text">SEND MESSAGE</span>
+            <span class="cf-submit-icon">→</span>
+          </button>
+
+          <div class="cf-success" id="cfSuccess">
+            <span>◉</span> MESSAGE SENT SUCCESSFULLY!
+          </div>
+          <div class="cf-error" id="cfError">
+            ◉ Please fill all required fields.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-bracket">[</span>YOUR_NAME<span class="logo-bracket">]</span>
+    </div>
+    <div class="footer-copy">
+      <!-- ✏️ YOUR NAME + YEAR -->
+      © 2025 Your Name — Built with passion &amp; Python
+    </div>
+    <div class="footer-links">
+      <a href="YOUR_GITHUB_URL"    target="_blank">GITHUB</a>
+      <a href="YOUR_INSTAGRAM_URL" target="_blank">INSTAGRAM</a>
+      <a href="YOUR_LINKEDIN_URL"  target="_blank">LINKEDIN</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
